@@ -104,7 +104,9 @@ const handleSocketMessage = (event: MessageEvent) => {
 
   const socket = useWebSocket(
     // `wss://localhost:5001/api/Messages/ws/${authUser.username}`,
-    `wss://new-folder-w4wh.onrender.com/api/Messages/ws/${authUser.username}`,
+    // `wss://new-folder-w4wh.onrender.com/api/Messages/ws/${authUser.username}`,
+
+    `wss://myapp-backend-1-3l29.onrender.com/api/Messages/ws/${authUser.username}`,
     handleSocketMessage
   );
 
