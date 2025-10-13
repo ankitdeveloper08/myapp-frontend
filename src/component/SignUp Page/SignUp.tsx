@@ -17,28 +17,31 @@ function SignUp(props: any) {
 
     const header = { headers: { "Access-Control-Allow-Origin": "*" } };
 
-    const updateProfileNotification = (e: any) => {
+    const updateProfileNotification = () => {
         Swal.fire({
-            title: "You have Register successfully!",
-            timer: 4000,
-            width: "90%",
-            // maxWidth: "400px",
+            title: "🎉 You have registered successfully!",
+            icon: "success",
+            timer: 3000,
+            showConfirmButton: false,
+            background: "#2b2b2b",
+            color: "#fff",
         });
     };
 
     const handleSubmit = async (e: any) => {
         e.preventDefault();
         let parm = {
-            userName: userName,
-            password: password,
-            emailId: emailId,
-            PhoneNumber: PhoneNumber,
-            dateOfBirth: dateOfBirth
+            userName,
+            password,
+            emailId,
+            PhoneNumber,
+            dateOfBirth
         };
 
-        axios.post(baseUrl + "Account/register", parm)
-            .then(function (response) {
-                updateProfileNotification(e);
+        axios.post(baseUrl + "Account/register", parm, header)
+            .then(() => {
+                updateProfileNotification();
+                navigate("/");
             })
             .catch((error) => {
                 if (error.response && error.response.status === 400) {
@@ -49,78 +52,63 @@ function SignUp(props: any) {
 
     return (
         <div className='signup-container'>
+            <div className="animated-bg"></div>
             <div className="signup-card">
-                <div className="signup-content">
-                    <div className="signup-images">
-                        {/* <div className="image-grid">
-                            <div className="image-item image-1"></div>
-                            <div className="image-item image-2"></div>
-                            <div className="image-item image-3"></div>
-                            <div className="image-item image-4"></div>
-                        </div> */}
+                <form onSubmit={handleSubmit} className="form-container">
+                    <h2 className="signup-title">Create Account ✨</h2>
+                    <p className="signup-subtitle">Join us and get started today!</p>
+
+                    <input
+                        type='text'
+                        className="signup-input"
+                        placeholder="Enter your name"
+                        onChange={(e) => setUserName(e.target.value)}
+                        required
+                    />
+                    {error && <div className="error-message">{error}</div>}
+
+                    <input
+                        type='password'
+                        className="signup-input"
+                        placeholder="Enter your password"
+                        onChange={(e) => setPassword(e.target.value)}
+                        required
+                    />
+
+                    <input
+                        type='date'
+                        className="signup-input"
+                        onChange={(e) => setDateOfBirth(e.target.value)}
+                        required
+                    />
+
+                    <input
+                        type='email'
+                        className="signup-input"
+                        placeholder="Enter your email"
+                        onChange={(e) => setEmailId(e.target.value)}
+                        required
+                    />
+
+                    <input
+                        type='tel'
+                        className="signup-input"
+                        placeholder="Enter your phone number"
+                        onChange={(e) => setPhoneNumber(e.target.value)}
+                        required
+                    />
+
+                    <button type="submit" className="signup-button">
+                        Register
+                    </button>
+
+                    <div className='login-link'>
+                        Already have an account?
+                        <span className="login-text" onClick={() => navigate(`/`)}>
+                            Login
+                        </span>
                     </div>
-                    <div className="signup-form">
-                        <form onSubmit={handleSubmit} className="form-container">
-                            <h2 className="signup-title">REGISTER</h2>
-                            <p className="signup-subtitle">Please enter details to register</p>
-
-                            <input
-                                type='text'
-                                className="signup-input"
-                                placeholder="Enter your name"
-                                onChange={(e) => setUserName(e.target.value)}
-                                required
-                            />
-
-                            {error && <div className="error-message">{error}</div>}
-
-                            <input
-                                type='password'
-                                className="signup-input"
-                                placeholder="Enter your password"
-                                onChange={(e) => setPassword(e.target.value)}
-                                required
-                            />
-
-                            <input
-                                type='date'
-                                className="signup-input"
-                                id="dateInput"
-                                name="dateInput"
-                                placeholder="Enter your date of birth"
-                                onChange={(e) => setDateOfBirth(e.target.value)}
-                                required
-                            />
-
-                            <input
-                                type='email'
-                                className="signup-input"
-                                placeholder="Enter your @Email"
-                                onChange={(e) => setEmailId(e.target.value)}
-                                required
-                            />
-
-                            <input
-                                type='tel'
-                                className="signup-input"
-                                placeholder="Enter your phone number"
-                                onChange={(e) => setPhoneNumber(e.target.value)}
-                                required
-                            />
-
-                            <button type="submit" className="signup-button">
-                                Register
-                            </button>
-
-                            <div className='login-link'>
-                                Already have an account?
-                                <span className="login-text" onClick={() => navigate(`/`)}>
-                                    Login
-                                </span>
-                            </div>
-                        </form>
-                    </div>
-                </div>
+                </form>
             </div>
         </div>
     );

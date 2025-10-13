@@ -7,7 +7,7 @@ import { authUserAtom } from '../../state';
 
 const baseUrl: any = process.env.REACT_APP_BASE_URL;
 
-function Login(this: any, props: any) {
+function Login(props: any) {
     const navigate = useNavigate();
     const [userName, setUserName] = useState("");
     const [password, setPassword] = useState("");
@@ -36,41 +36,39 @@ function Login(this: any, props: any) {
 
     return (
         <div className='login-container'>
+            <div className="animated-bg"></div>
             <div className="login-card">
-                <div className="login-content">
-                    <div className="login-images"></div>
-                    <div className="login-form">
-                        <div className="form-container">
-                            <h2 className="login-title">LOGIN</h2>
-                            <input 
-                                type='text' 
-                                className="login-input" 
-                                placeholder="Enter your name" 
-                                onChange={(e) => setUserName(e.target.value)} 
-                                value={userName}
-                            />
-                            <input 
-                                type='password' 
-                                className="login-input" 
-                                placeholder="Enter your password" 
-                                onChange={(e) => setPassword(e.target.value)} 
-                                value={password}
-                            />
-                            {error && <div className="error-message">{error}</div>}
-                            <button 
-                                type="button" 
-                                className="login-button" 
-                                onClick={handleSubmit}
-                                disabled={loading}
-                            >
-                                {loading ? <span className="loader"></span> : 'Login'}
-                            </button>
-                            <div className='register-link'>
-                                Don't have an account?
-                                <span className="register-text" onClick={() => navigate(`/Register`)}>
-                                    Register
-                                </span>
-                            </div>
+                <div className="login-form">
+                    <div className="form-container">
+                        <h2 className="login-title">Welcome Back 👋</h2>
+                        <input
+                            type='text'
+                            className="login-input"
+                            placeholder="Enter your username"
+                            onChange={(e) => setUserName(e.target.value)}
+                            value={userName}
+                        />
+                        <input
+                            type='password'
+                            className="login-input"
+                            placeholder="Enter your password"
+                            onChange={(e) => setPassword(e.target.value)}
+                            value={password}
+                        />
+                        {error && <div className="error-message">{error}</div>}
+                        <button
+                            type="button"
+                            className="login-button"
+                            onClick={handleSubmit}
+                            disabled={loading}
+                        >
+                            {loading ? <span className="loader"></span> : 'Login'}
+                        </button>
+                        <div className='register-link'>
+                            Don't have an account?
+                            <span className="register-text" onClick={() => navigate(`/Register`)}>
+                                Register
+                            </span>
                         </div>
                     </div>
                 </div>
