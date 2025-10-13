@@ -78,6 +78,7 @@ function SignUp(props: any) {
                     <input
                         type='date'
                         className="signup-input"
+                        max={new Date().toISOString().split("T")[0]} 
                         onChange={(e) => setDateOfBirth(e.target.value)}
                         required
                     />
