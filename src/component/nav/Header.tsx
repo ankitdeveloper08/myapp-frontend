@@ -107,7 +107,7 @@ const getLoggesInUser = async () => {
             handleNavigate();
           }}
         >
-          Dating App
+         Let's Chat
         </a>
 
         <div className="collapse navbar-collapse" id="navbarNav"></div>

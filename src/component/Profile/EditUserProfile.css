@@ -1,6 +1,6 @@
 .con {
   min-height: 100vh;
-  background-color: silver;
+  background: linear-gradient(135deg, #7f00ff, #e100ff);
   padding: 1rem;
   display: flex;
   justify-content: center;
@@ -8,8 +8,6 @@
 }
 
 .mainP {
-  border-top-right-radius: 180px;
-  border-bottom-left-radius: 180px;
   height: auto;
   max-height: 300px;
   object-fit: cover;
@@ -17,6 +15,8 @@
 }
 
 .edituser {
+  background: linear-gradient(135deg, #7f00ff, #e100ff);
+  padding: 1rem;
   width: 100%;
   max-width: 1200px;
   margin: 85px auto 1rem auto;
