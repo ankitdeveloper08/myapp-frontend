@@ -40,7 +40,7 @@ body {
 /* Mobile Header */
 .mobile-header {
   position: fixed;
-  top: 60px;
+  top: 60px; 
   left: 0;
   right: 0;
   height: 50px;
@@ -50,7 +50,7 @@ body {
   padding: 0 15px;
   background: linear-gradient(135deg, #7f00ff, #e100ff);
   border-bottom: 1px solid rgba(255,255,255,0.15);
-  /* z-index: 1100; */
+  z-index: 1100;
 }
 
 .sidebar-toggle {
@@ -62,6 +62,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  z-index: 1200; /* always clickable */
 }
 
 /* Chat Layout */
@@ -268,18 +269,18 @@ body {
 /* Responsive Layout */
 @media (max-width: 768px) {
   .main-content-container {
-    margin-top: 110px;
+    margin-top: 110px; /* main header + mobile header */
     height: calc(100vh - 110px);
   }
 
   .sidebar-container {
     position: fixed;
-    top: 110px; /* below main + mobile header */
+    top: 110px; /* below headers */
     left: 0;
     bottom: 0;
     width: 280px;
     transform: translateX(-100%);
-    z-index: 70;
+    z-index: 1050; /* above chat but below toggle */
     box-shadow: 2px 0 8px rgba(0,0,0,0.1);
   }
 
