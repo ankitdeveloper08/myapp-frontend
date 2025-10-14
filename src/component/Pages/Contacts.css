@@ -1,3 +1,4 @@
+/* Global Reset */
 body {
   margin: 0;
   padding: 0;
@@ -45,10 +46,22 @@ body {
   height: 50px;
   display: flex;
   align-items: center;
+  justify-content: space-between;
   padding: 0 15px;
   background: linear-gradient(135deg, #7f00ff, #e100ff);
   border-bottom: 1px solid rgba(255,255,255,0.15);
-  z-index: 900;
+  z-index: 1100;
+}
+
+.sidebar-toggle {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 1.3rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* Chat Layout */
@@ -109,7 +122,7 @@ body {
   justify-content: center;
 }
 
-/* ✨ Sidebar User List Items (Updated) */
+/* Sidebar User List Items */
 .sidebar-user-item {
   display: flex;
   align-items: center;
@@ -261,12 +274,12 @@ body {
 
   .sidebar-container {
     position: fixed;
-    top: 110px;
+    top: 110px; /* below main + mobile header */
     left: 0;
     bottom: 0;
     width: 280px;
     transform: translateX(-100%);
-    z-index: 800;
+    z-index: 1050;
     box-shadow: 2px 0 8px rgba(0,0,0,0.1);
   }
 

@@ -6,7 +6,7 @@ import { AiFillHeart } from "react-icons/ai";
 import myImages from "../Images/default (1).jpg";
 import { useRecoilState } from "recoil";
 import { authUserAtom } from "../../state";
-import { loaderAtom, selectedChatUserAtom, usersDataAtom } from "../../state/userAtom";
+import { loaderAtom, selectedChatUserAtom } from "../../state/userAtom";
 import Messages from "../UserChats/Messages";
 import { FaUserCircle, FaBars } from "react-icons/fa";
 
@@ -23,59 +23,54 @@ function Contact() {
   const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
   const [isLoading, setIsLoading] = useRecoilState(loaderAtom);
 
+  const getUsersData = async () => {
+    setIsLoading(true);
+    try {
+      const response = await axios.get(
+        `${baseUrl}Users?pageNumber=${pageNumber}&pageSize=${pageSize}`,
+        auth
+      );
+      let usersData = response.data.users;
 
- const getUsersData = async () => {
-  setIsLoading(true); // Show loader
-  try {
-    const response = await axios.get(
-      `${baseUrl}Users?pageNumber=${pageNumber}&pageSize=${pageSize}`,
-      auth
-    );
-    let usersData = response.data.users;
- // For each user, fetch last message timestamp
-    const usersWithLastMessage = await Promise.all(
-      usersData.map(async (user: any) => {
-        try {
-          const threadResponse = await axios.get(
-            `${baseUrl}Messages/thread/${user.userName}`,
-            auth
-          );
-          const messages = threadResponse.data;
+      const usersWithLastMessage = await Promise.all(
+        usersData.map(async (user: any) => {
+          try {
+            const threadResponse = await axios.get(
+              `${baseUrl}Messages/thread/${user.userName}`,
+              auth
+            );
+            const messages = threadResponse.data;
+            const lastMessageTime = messages.length
+              ? new Date(
+                  messages.reduce(
+                    (latest: any, msg: any) =>
+                      new Date(msg.messageSent) > new Date(latest.messageSent)
+                        ? msg
+                        : latest,
+                    messages[0]
+                  ).messageSent
+                ).getTime()
+              : 0;
+            return { ...user, lastMessageTime };
+          } catch (error) {
+            return { ...user, lastMessageTime: 0 };
+          }
+        })
+      );
 
- // Find the latest messageSent timestamp in the thread
-          const lastMessageTime = messages.length
-            ? new Date(
-                messages.reduce(
-                  (latest: any, msg: any) =>
-                    new Date(msg.messageSent) > new Date(latest.messageSent)
-                      ? msg
-                      : latest,
-                  messages[0]
-                ).messageSent
-              ).getTime()
-            : 0;
+      usersWithLastMessage.sort((a, b) => b.lastMessageTime - a.lastMessageTime);
 
-          return { ...user, lastMessageTime };
-        } catch (error) {
-          return { ...user, lastMessageTime: 0 };
-        }
-      })
-    );
+      setUsers(usersWithLastMessage);
 
-    usersWithLastMessage.sort((a, b) => b.lastMessageTime - a.lastMessageTime);
-
-    setUsers(usersWithLastMessage);
-
-    if (!selectedUser && usersWithLastMessage.length > 0) {
-      setSelectedUser(usersWithLastMessage[0]);
+      if (!selectedUser && usersWithLastMessage.length > 0) {
+        setSelectedUser(usersWithLastMessage[0]);
+      }
+    } catch (error) {
+      console.error("Error fetching users or messages:", error);
+    } finally {
+      setIsLoading(false);
     }
-  } catch (error) {
-    console.error("Error fetching users or messages:", error);
-  } finally {
-    setIsLoading(false); // Hide loader
-  }
-};
-
+  };
 
   useEffect(() => {
     getUsersData();
@@ -119,7 +114,7 @@ function Contact() {
           <button className="sidebar-toggle" onClick={toggleSidebar}>
             <FaBars />
           </button>
-          <h3>{showSidebar ? "Contacts" : selectedUser?.userName || "Chat"}</h3>
+          <h3>Contacts</h3>
         </div>
       )}
 
