@@ -114,7 +114,6 @@ function Contact() {
           <button className="sidebar-toggle" onClick={toggleSidebar}>
             <FaBars />
           </button>
-          <h3>Contacts</h3>
         </div>
       )}
 
